@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>PRICE DESK — Manajemen Harga Barang</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e5e9f0;--primary:#2563eb;--primary2:#1d4ed8;--green:#15803d;--red:#dc2626;--shadow:0 8px 24px #1720330b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#111827;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px}.brand{font-size:21px;font-weight:850;letter-spacing:.4px}.brand small{display:block;color:#9ca3af;font-size:10px;letter-spacing:1.6px;margin-top:3px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#cbd5e1;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#263449;color:#fff}.side-note{margin-top:auto;color:#9ca3af;font-size:12px}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.eyebrow{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.top h1{margin:3px 0 0;font-size:27px}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--primary);color:#fff}.primary:hover{background:var(--primary2)}.secondary{background:#e9eef7;color:#253047}.danger{background:#fee2e2;color:#991b1b}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.card{padding:17px}.card .label{color:var(--muted);font-size:12px}.card .value{font-size:25px;font-weight:800;margin-top:5px}.panel{padding:18px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.searchrow{display:flex;gap:9px;flex-wrap:wrap}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:13px 14px 13px 40px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;outline:none}.search:before{content:"⌕";position:absolute;left:14px;top:5px;font-size:25px;color:#8290a5}.field,select{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);width:100%;outline:none}.searchrow select{width:auto;min-width:155px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;background:#f8fafc}td,th{padding:12px 11px;border-bottom:1px solid var(--line)}td strong{font-weight:700}.money{font-variant-numeric:tabular-nums;font-weight:700}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;background:#eef2ff;color:#3730a3;border-radius:30px;font-size:11px;font-weight:700}.empty{text-align:center;padding:35px;color:var(--muted)}.smallbtn{padding:7px 10px;background:#eef2f7;color:#344054;margin-right:4px}.smallbtn.del{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:15px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;margin-top:12px}.result .price{font-size:27px;font-weight:850;color:#166534}.result .sub{font-size:12px;color:#64748b}.modalback{position:fixed;inset:0;background:#0f172a88;display:grid;place-items:center;padding:16px;z-index:5}.modal{background:#fff;border-radius:16px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formitem{display:grid;gap:6px}.formitem.full{grid-column:1/-1}.formitem label{font-size:12px;font-weight:700;color:#475569}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:12px;border-radius:10px;background:#fef3c7;color:#854d0e;font-size:12px;margin-top:12px}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{padding:13px 14px;gap:12px}.brand{font-size:18px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}main{padding:17px 13px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:23px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.formitem.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">PRICE DESK<small>PRODUCT & PRICE MANAGEMENT</small></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ &nbsp; Pencarian harga</button>
+    <button data-page="products">▤ &nbsp; Database barang</button>
+    <button data-page="history">◷ &nbsp; Riwayat harga</button>
+    <button data-page="backup">⇅ &nbsp; Backup & data</button>
+  </nav>
+  <div class="side-note">Versi awal · Data tersimpan di perangkat ini</div>
+</aside>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">Manajemen barang</div><h1 id="pageTitle">Pencarian harga</h1></div>
+    <div class="actions"><button class="secondary" id="scanTop">▥ Scan barcode</button><button class="primary" id="addTop">＋ Tambah barang</button></div>
+  </div>
+
+  <section id="dashboard">
+    <div class="cards">
+      <div class="card"><div class="label">Total barang</div><div class="value" id="totalCount">0</div></div>
+      <div class="card"><div class="label">Kategori</div><div class="value" id="categoryCount">0</div></div>
+      <div class="card"><div class="label">Terakhir diperbarui</div><div class="value" style="font-size:16px" id="lastUpdate">Belum ada</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Cari barang</h2><span class="muted">Nama, kode, atau barcode</span></div>
+      <div class="searchrow">
+        <div class="search"><input id="searchInput" placeholder="Contoh: Oli Yamalube atau scan barcode..." autocomplete="off"></div>
+        <select id="searchCategory"><option value="">Semua kategori</option></select>
+      </div>
+      <div id="searchResult"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Barang terbaru</h2><button class="secondary" data-goto="products">Lihat semua</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Nama barang</th><th>Kategori</th><th>Harga jual</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="products" class="hidden">
+    <div class="panel">
+      <div class="panel-head"><h2>Database barang</h2><div class="actions"><button class="secondary" id="importCsv">Impor CSV</button><button class="primary" id="addProduct">＋ Tambah barang</button></div></div>
+      <div class="searchrow" style="margin-bottom:13px"><div class="search"><input id="productSearch" placeholder="Cari nama, kode, barcode..."></div><select id="productCategory"><option value="">Semua kategori</option></select></div>
+      <div class="tablewrap"><table><thead><tr><th>Nama barang</th><th>Kode / barcode</th><th>Kategori</th><th>Modal</th><th>Harga jual</th><th>Aksi</th></tr></thead><tbody id="productBody"></tbody></table></div>
+      <div class="muted" id="productCount" style="font-size:12px;margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="history" class="hidden">
+    <div class="panel"><div class="panel-head"><h2>Riwayat perubahan harga</h2><span class="muted">Perubahan harga modal dan jual</span></div>
+    <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Barang</th><th>Jenis</th><th>Sebelumnya</th><th>Menjadi</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+  </section>
+
+  <section id="backup" class="hidden">
+    <div class="panel"><h2>Backup & restore</h2><p class="muted">Simpan salinan seluruh barang dan riwayat harga sebagai file JSON. Simpan file backup di tempat aman.</p>
+      <div class="actions"><button class="primary" id="exportBackup">↓ Unduh backup</button><button class="secondary" id="restoreBtn">↑ Pulihkan backup</button><input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></div>
+      <div class="notice">Penting: data versi awal tersimpan di browser/perangkat yang digunakan. Data tidak otomatis tersinkron antara HP dan komputer. Lakukan backup secara berkala.</div>
+    </div>
+    <div class="panel"><h2>Impor / ekspor CSV</h2><p class="muted">Gunakan CSV untuk memasukkan daftar barang dari Excel. Kolom yang didukung: nama, kode, barcode, kategori, harga_modal, harga_jual.</p>
+      <div class="actions"><button class="secondary" id="csvImport2">Impor CSV</button><button class="secondary" id="exportCsv">↓ Ekspor CSV</button></div>
+      <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden">
+    </div>
+  </section>
+</main>
+</div>
+
+<div id="modalBack" class="modalback hidden">
+ <div class="modal">
+  <h2 id="modalTitle">Tambah barang</h2>
+  <form id="productForm">
+   <div class="formgrid">
+    <div class="formitem full"><label>Nama barang *</label><input class="field" id="fName" required placeholder="Contoh: Oli Yamalube"></div>
+    <div class="formitem"><label>Kode barang</label><input class="field" id="fCode" placeholder="BRG001"></div>
+    <div class="formitem"><label>Barcode</label><input class="field" id="fBarcode" placeholder="Scan atau ketik barcode"></div>
+    <div class="formitem"><label>Kategori</label><input class="field" id="fCategory" list="categoryList" placeholder="Contoh: Oli"><datalist id="categoryList"></datalist></div>
+    <div class="formitem"><label>Harga modal (Rp)</label><input class="field" id="fCost" type="number" min="0" step="1" placeholder="45000"></div>
+    <div class="formitem"><label>Harga jual (Rp) *</label><input class="field" id="fPrice" type="number" min="0" step="1" required placeholder="55000"></div>
+    <div class="formitem"><label>Stok (opsional)</label><input class="field" id="fStock" type="number" min="0" step="1" placeholder="0"></div>
+   </div>
+   <div class="modalfoot"><button type="button" class="secondary" id="cancelModal">Batal</button><button class="primary" type="submit">Simpan barang</button></div>
+  </form>
+ </div>
+</div>
+
+<div id="scanBack" class="modalback hidden"><div class="modal">
+ <h2>Scan barcode</h2><video id="video" style="width:100%;border-radius:12px;background:#111;max-height:300px" playsinline></video>
+ <p class="muted" id="scanStatus">Arahkan kamera ke barcode barang.</p>
+ <div class="modalfoot"><button class="secondary" id="closeScan">Tutup kamera</button></div>
+ <div class="notice">Jika kamera tidak tersedia, gunakan kolom barcode pada form barang atau scanner USB/Bluetooth yang berfungsi seperti keyboard.</div>
+</div></div>
+
+<script>
+const DB='priceDeskDB', STORE='products', HIST='history';
+let db, editingId=null, scannerStream=null, scanTimer=null;
+const $=id=>document.getElementById(id);
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const dateFmt=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});d.createObjectStore(HIST,{keyPath:'id',autoIncrement:true});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}
+function all(store){return new Promise((res,rej)=>{const r=tx(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function put(store,obj){return new Promise((res,rej)=>{const r=tx(store,'readwrite').put(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function add(store,obj){return new Promise((res,rej)=>{const r=tx(store,'readwrite').add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function del(store,id){return new Promise((res,rej)=>{const r=tx(store,'readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function clearStore(store){return new Promise((res,rej)=>{const r=tx(store,'readwrite').clear();r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function refresh(){
+ const products=await all(STORE),hist=await all(HIST);
+ $('totalCount').textContent=products.length.toLocaleString('id-ID');
+ $('categoryCount').textContent=new Set(products.map(p=>p.category).filter(Boolean)).size;
+ $('lastUpdate').textContent=products.length?dateFmt(Math.max(...products.map(p=>p.updated||p.created||Date.now()))):'Belum ada';
+ const cats=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();
+ ['searchCategory','productCategory'].forEach(id=>{const el=$(id),old=el.value;el.innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join('');el.value=old;});
+ $('categoryList').innerHTML=cats.map(c=>`<option value="${safe(c)}">`).join('');
+ const recent=[...products].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created)).slice(0,6);
+ $('recentBody').innerHTML=recent.length?recent.map(p=>`<tr><td><strong>${safe(p.name)}</strong></td><td>${safe(p.category||'-')}</td><td class="money">${money(p.price)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Belum ada barang. Tambahkan barang pertama.</td></tr>';
+ renderSearch();renderProducts();renderHistory(hist);
+}
+function renderSearch(){
+ const q=$('searchInput').value.trim().toLowerCase(),cat=$('searchCategory').value;
+ const box=$('searchResult'); if(!q){box.innerHTML='';return;}
+ all(STORE).then(ps=>{
+  const found=ps.filter(p=>(p.name+' '+(p.code||'')+' '+(p.barcode||'')).toLowerCase().includes(q)&&(!cat||p.category===cat)).slice(0,30);
+  box.innerHTML=found.length?found.map(p=>`<div class="result"><div><strong>${safe(p.name)}</strong><div class="sub">${safe(p.category||'Tanpa kategori')} · ${safe(p.code||p.barcode||'Tanpa kode')}</div><div class="sub">Modal: ${money(p.cost)}</div></div><div style="text-align:right"><div class="price">${money(p.price)}</div><div class="sub">Harga jual</div></div></div>`).join(''):'<div class="empty">Barang tidak ditemukan.</div>';
+ });
+}
+function renderProducts(){
+ Promise.all([all(STORE)]).then(([ps])=>{
+ const q=$('productSearch').value.trim().toLowerCase(),cat=$('productCategory').value;
+ const filtered=ps.filter(p=>(p.name+' '+(p.code||'')+' '+(p.barcode||'')).toLowerCase().includes(q)&&(!cat||p.category===cat)).sort((a,b)=>a.name.localeCompare(b.name,'id'));
+ $('productBody').innerHTML=filtered.length?filtered.map(p=>`<tr><td><strong>${safe(p.name)}</strong></td><td>${safe(p.code||'-')}<br><span class="muted">${safe(p.barcode||'')}</span></td><td><span class="pill">${safe(p.category||'Umum')}</span></td><td class="money">${money(p.cost)}</td><td class="money">${money(p.price)}</td><td><button class="smallbtn" onclick="editProduct(${p.id})">Edit</button><button class="smallbtn del" onclick="deleteProduct(${p.id})">Hapus</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Belum ada barang yang cocok.</td></tr>';
+ $('productCount').textContent=`Menampilkan ${filtered.length.toLocaleString('id-ID')} dari ${ps.length.toLocaleString('id-ID')} barang.`;
+ });
+}
+async function renderHistory(hist){hist=hist||await all(HIST);hist.sort((a,b)=>b.at-a.at);$('historyBody').innerHTML=hist.length?hist.slice(0,500).map(h=>`<tr><td>${dateFmt(h.at)}</td><td><strong>${safe(h.name)}</strong></td><td>${safe(h.field==='price'?'Harga jual':'Harga modal')}</td><td class="money">${money(h.before)}</td><td class="money">${money(h.after)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Belum ada perubahan harga.</td></tr>';}
+function showPage(page){['dashboard','products','history','backup'].forEach(p=>$(p).classList.toggle('hidden',p!==page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Pencarian harga',products:'Database barang',history:'Riwayat harga',backup:'Backup & data'})[page];}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+function openModal(p=null){editingId=p?.id??null;$('modalTitle').textContent=p?'Edit barang':'Tambah barang';$('fName').value=p?.name||'';$('fCode').value=p?.code||'';$('fBarcode').value=p?.barcode||'';$('fCategory').value=p?.category||'';$('fCost').value=p?.cost??'';$('fPrice').value=p?.price??'';$('fStock').value=p?.stock??'';$('modalBack').classList.remove('hidden');$('fName').focus();}
+function closeModal(){$('modalBack').classList.add('hidden');}
+$('addTop').onclick=$('addProduct').onclick=()=>openModal();$('cancelModal').onclick=closeModal;
+window.editProduct=async id=>{const p=(await all(STORE)).find(x=>x.id===id);if(p)openModal(p);};
+window.deleteProduct=async id=>{const p=(await all(STORE)).find(x=>x.id===id);if(p&&confirm(`Hapus ${p.name}?`)){await del(STORE,id);await refresh();}};
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();const old=editingId?(await all(STORE)).find(p=>p.id===editingId):null;
+ const p={...(old||{}),name:$('fName').value.trim(),code:$('fCode').value.trim(),barcode:$('fBarcode').value.trim(),category:$('fCategory').value.trim(),cost:Number($('fCost').value||0),price:Number($('fPrice').value),stock:Number($('fStock').value||0),updated:Date.now(),created:old?.created||Date.now()};
+ if(!p.name||!Number.isFinite(p.price)||p.price<0)return alert('Periksa nama dan harga jual.');
+ const allp=await all(STORE),duplicate=allp.find(x=>(x.barcode&&x.barcode===p.barcode)&&x.id!==editingId);
+ if(duplicate&&p.barcode&&!confirm('Barcode ini sudah digunakan barang lain. Tetap simpan?'))return;
+ if(old){if(Number(old.price)!==p.price)await add(HIST,{name:p.name,field:'price',before:old.price,after:p.price,at:Date.now()});if(Number(old.cost)!==p.cost)await add(HIST,{name:p.name,field:'cost',before:old.cost,after:p.cost,at:Date.now()});await put(STORE,p);}
+ else await add(STORE,p);
+ closeModal();await refresh();showPage('products');
+};
+$('searchInput').addEventListener('input',renderSearch);$('searchCategory').onchange=renderSearch;$('productSearch').oninput=renderProducts;$('productCategory').onchange=renderProducts;
+$('exportBackup').onclick=async()=>{const data={app:'PRICE DESK',version:1,exportedAt:new Date().toISOString(),products:await all(STORE),history:await all(HIST)};download('price-desk-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.products)||!Array.isArray(data.history))throw Error('Format backup tidak valid');if(!confirm(`Pulihkan ${data.products.length} barang? Data saat ini akan diganti.`))return;await clearStore(STORE);await clearStore(HIST);for(const p of data.products){const {id,...rest}=p;await add(STORE,rest);}for(const h of data.history){const {id,...rest}=h;await add(HIST,rest);}await refresh();alert('Backup berhasil dipulihkan.');}catch(err){alert('Gagal membaca backup: '+err.message);}e.target.value='';};
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+$('exportCsv').onclick=async()=>{const ps=await all(STORE),rows=[['nama','kode','barcode','kategori','harga_modal','harga_jual','stok'],...ps.map(p=>[p.name,p.code,p.barcode,p.category,p.cost,p.price,p.stock])];download('price-desk-barang.csv','\ufeff'+rows.map(r=>r.map(csvEscape).join(';')).join('\n'),'text/csv;charset=utf-8');};
+function parseCSV(text){let rows=[],row=[],field='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++;}else if(c==='"'){quoted=!quoted;}else if((c===';'||c===',')&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';}else field+=c;}row.push(field);if(row.some(x=>x.trim()))rows.push(row);return rows;}
+function triggerCsv(){$('csvFile').click();}
+$('importCsv').onclick=$('csvImport2').onclick=triggerCsv;
+$('csvFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let rows=parseCSV((await f.text()).replace(/^\ufeff/,''));if(rows.length<2)throw Error('CSV kosong');let headers=rows.shift().map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));const idx=k=>headers.indexOf(k);let count=0;for(const r of rows){const name=r[idx('nama')]??r[idx('name')]??'';const price=Number((r[idx('harga_jual')]??r[idx('price')]??'').replace(/[^\d.-]/g,''));if(!name.trim()||!Number.isFinite(price))continue;await add(STORE,{name:name.trim(),code:r[idx('kode')]||'',barcode:r[idx('barcode')]||'',category:r[idx('kategori')]||'',cost:Number((r[idx('harga_modal')]||'0').replace(/[^\d.-]/g,'')),price,stock:Number(r[idx('stok')]||0),created:Date.now(),updated:Date.now()});count++;}await refresh();alert(`${count} barang berhasil diimpor.`);}catch(err){alert('Impor gagal: '+err.message);}e.target.value='';};
+async function startScan(){if(!('BarcodeDetector'in window)){alert('Fitur scan kamera belum didukung browser ini. Kamu tetap bisa menggunakan scanner barcode USB/Bluetooth atau mengetik kode barcode.');return;}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});scannerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=scannerStream;await $('video').play();$('scanBack').classList.remove('hidden');$('scanStatus').textContent='Mencari barcode...';const tick=async()=>{if(!scannerStream)return;try{const codes=await detector.detect($('video'));if(codes.length){const val=codes[0].rawValue;$('searchInput').value=val;stopScan();showPage('dashboard');renderSearch();return;}}catch(e){}scanTimer=setTimeout(tick,250);};tick();}catch(e){alert('Tidak bisa membuka kamera. Pastikan izin kamera diberikan dan halaman dibuka melalui HTTPS atau localhost.');}}
+function stopScan(){if(scanTimer)clearTimeout(scanTimer);if(scannerStream){scannerStream.getTracks().forEach(t=>t.stop());scannerStream=null;}$('video').srcObject=null;$('scanBack').classList.add('hidden');}
+$('scanTop').onclick=startScan;$('closeScan').onclick=stopScan;
+(async()=>{try{db=await openDB();await refresh();}catch(e){alert('Database lokal tidak dapat dibuka. Coba gunakan browser terbaru.');}})();
+</script>
+</body>
+</html>
